@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Platillo{% endblock %}
+{% block heading %}Crear Nuevo Platillo{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre del Platillo</label>
+                <input type="text" class="form-control" name="nombre" id="nombre" required>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="precio" class="form-label">Precio</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" step="0.01" class="form-control" name="precio" id="precio" required>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="url_imagen" class="form-label">URL de la Imagen</label>
+                    <input type="text" class="form-control" name="url_imagen" id="url_imagen" placeholder="https://ejemplo.com/imagen.jpg">
+                </div>
+            </div>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">Guardar Platillo</button>
+            <a href="/platillos" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %}

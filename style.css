@@ -1,0 +1,269 @@
+/* ================================================================= */
+/* TEMA CLARO (POR DEFECTO) */
+/* ================================================================= */
+
+/* Color de fondo general para la aplicación (cuando NO es login) */
+body {
+    background-color: #f8f9fa; 
+}
+
+/* --- Estilos para la página de Login (Se quedan igual) --- */
+body.login-page {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(https://images.unsplash.com/photo-1517248135467-4c7edcad34c4);
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+.login-card {
+    max-width: 450px; 
+    margin: 5rem auto 0 auto; 
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.2);
+}
+
+
+/* --- Estilos para la Barra Lateral (Sidebar) --- */
+.sidebar {
+    height: 100vh; /* Alto completo */
+    width: 280px; /* Ancho de la barra */
+    position: fixed; /* Fija en la pantalla */
+    top: 0;
+    left: 0;
+    background-color: #212529; /* Color oscuro */
+    padding-top: 20px;
+    overflow-y: auto; /* Scroll si hay muchos enlaces */
+    border-right: 1px solid #343a40;
+}
+
+.sidebar-brand {
+    color: #fff;
+    font-size: 1.5rem;
+    text-align: center;
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    text-decoration: none; /* Quita el subrayado del enlace */
+}
+.sidebar-brand img {
+    max-width: 100px; /* Ajusta el tamaño de tu logo */
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 50%; /* Lo hace redondo (opcional) */
+}
+
+
+.sidebar .nav-link {
+    color: #adb5bd; /* Color de texto gris claro */
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.2s ease-in-out; /* <-- Transición suave */
+}
+/* Estado Activo y Hover */
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: #343a40; /* Color al pasar el mouse */
+    color: #fff;
+    border-left: 4px solid #3498db; /* Borde azul de "activo" */
+    padding-left: calc(1.5rem - 4px); /* Compensa el borde */
+}
+.sidebar .nav-link .bi { /* Iconos */
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+    vertical-align: text-bottom;
+}
+
+/* Encabezados y divisores en el menú */
+.nav-item-divider {
+    border-top: 1px solid #495057;
+    margin: 1rem 1.5rem;
+}
+.nav-item-header {
+    color: #6c757d;
+    font-size: 0.8rem;
+    padding: 0.5rem 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+/* Interruptor de Modo Oscuro */
+.form-check-input {
+    cursor: pointer;
+}
+
+/* --- Estilo para el Contenido Principal (Limpio) --- */
+.content {
+    margin-left: 280px; 
+    padding: 20px;
+    flex-grow: 1; 
+    min-height: 100vh;
+}
+
+/* Tarjetas */
+.card {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.05);
+    transition: all 0.3s ease; /* Transición suave */
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Flota hacia arriba */
+    box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.1);
+}
+
+/* Botones */
+.btn {
+    transition: all 0.2s ease-in-out;
+}
+.btn:hover {
+    transform: translateY(-2px); /* Se eleva un poco */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+
+/* ================================================================= */
+/* ¡¡NUEVO!! TEMA OSCURO */
+/* ================================================================= */
+[data-bs-theme="dark"] {
+    /* Fondo del body (detrás del contenido) */
+    background-color: #1a1a1a; 
+}
+
+[data-bs-theme="dark"] .content {
+    /* Fondo del área de contenido */
+    background-color: #212529; 
+}
+
+[data-bs-theme="dark"] .card {
+    /* Las tarjetas se vuelven oscuras */
+    background-color: #343a40; 
+    border: 1px solid #495057;
+}
+
+[data-bs-theme="dark"] .table {
+    /* Tablas en modo oscuro */
+    --bs-table-bg: #343a40;
+    --bs-table-striped-bg: #3c4146;
+    --bs-table-color: #f8f9fa;
+    --bs-table-border-color: #495057;
+    --bs-table-hover-bg: #495057;
+}
+
+[data-bs-theme="dark"] .table-dark {
+    /* Encabezado de tabla oscuro */
+    --bs-table-bg: #495057;
+    --bs-table-border-color: #6c757d;
+}
+
+[data-bs-theme="dark"] .modal-content {
+    /* Pop-ups en modo oscuro */
+    background-color: #343a40;
+    border: 1px solid #495057;
+}
+
+[data-bs-theme="dark"] .login-card {
+    /* Tarjeta de login en modo oscuro */
+    background: rgba(40, 40, 40, 0.95);
+    backdrop-filter: blur(5px);
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .sidebar {
+    /* La barra lateral se aclara un poco para contrastar */
+    background-color: #343a40;
+    border-right: 1px solid #495057;
+}
+
+[data-bs-theme="dark"] .sidebar-brand {
+    color: #fff;
+}
+[data-bs-theme="dark"] .sidebar .nav-link {
+    color: #adb5bd;
+}
+[data-bs-theme="dark"] .sidebar .nav-link:hover,
+[data-bs-theme="dark"] .sidebar .nav-link.active {
+    background-color: #495057;
+    color: #fff;
+    border-left: 4px solid #3498db;
+    padding-left: calc(1.5rem - 4px);
+    /* --------------------------
+   Animated Login (PEPOX)
+   Add this at the end of style.css
+   -------------------------- */
+:root{
+  --pepox-accent: #e6a84a;   /* cálido dorado */
+  --pepox-bg-dark: #0b0c0f;
+  --pepox-glass: rgba(255,255,255,0.04);
+}
+
+/* Fullscreen login wrapper */
+.login-fullscreen{ min-height: calc(100vh - 0px); display:flex; align-items:center; justify-content:center; padding:3rem 1rem; background: linear-gradient(180deg, rgba(5,6,8,0.95) 0%, rgba(10,12,15,0.92) 100%); }
+
+/* Stage that holds brand + card */
+.login-stage{ display:flex; gap:40px; align-items:center; justify-content:center; max-width:1100px; width:100%; }
+
+/* Brand column */
+.brand-column{ width:320px; color:#fff; text-align:center; position:relative; padding:10px 6px; }
+.brand-column #pepox-logo{ width:120px; height:120px; object-fit:contain; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:12px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); transform-origin:center; opacity:0; transform: translateY(-18px) scale(.94) rotate(-2deg); }
+.brand-title{ margin:8px 0 0; font-size:26px; font-weight:700; letter-spacing:1px; opacity:0; transform: translateY(8px); color:#fff; }
+.brand-slogan{ margin:6px 0 0; color:rgba(255,255,255,0.78); font-size:14px; opacity:0; transform: translateY(8px); }
+
+/* subtle glow behind brand */
+.brand-glow{ position:absolute; left:50%; transform:translateX(-50%); bottom:-18px; width:260px; height:100px; border-radius:50%; background: radial-gradient(closest-side, rgba(230,168,74,0.12), rgba(230,168,74,0.03) 40%, transparent 80%); filter: blur(24px); pointer-events:none; opacity:0.9; }
+
+/* Login card */
+.login-card-animated{
+  width:480px; max-width:92vw; border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(245,245,245,0.98));
+  box-shadow: 0 18px 50px rgba(2,6,20,0.5);
+  border: 1px solid rgba(0,0,0,0.06);
+  transform: translateY(24px) scale(.995);
+  opacity:0;
+}
+
+/* visible state added by JS (.in) */
+.login-card-animated.in{ transform: translateY(0) scale(1); opacity:1; transition: all 680ms cubic-bezier(.2,.9,.2,1); }
+
+/* staggered inputs animation */
+#username, #password{ opacity:0; transform: translateY(8px); transition: all 360ms cubic-bezier(.2,.9,.2,1); }
+#username.in, #password.in{ opacity:1; transform: translateY(0); }
+
+/* logo/brand in */
+#pepox-logo.in{ opacity:1; transform: translateY(0) scale(1) rotate(0); transition: all 700ms cubic-bezier(.2,.9,.2,1); }
+.brand-title.in, .brand-slogan.in{ opacity:1; transform: none; transition: all 600ms cubic-bezier(.2,.9,.2,1); }
+
+/* Button style */
+.btn-login{
+  background: linear-gradient(90deg, var(--pepox-accent), #ffb86b);
+  border: none;
+  color: #111;
+  font-weight:700;
+  box-shadow: 0 10px 30px rgba(230,168,74,0.14);
+  position:relative;
+  overflow:hidden;
+}
+.btn-login:hover{ transform: translateY(-3px); box-shadow: 0 18px 40px rgba(230,168,74,0.18); }
+
+/* internal spinner */
+.btn-spinner{ display:inline-block; width:18px; height:18px; border-radius:50%; border:3px solid rgba(255,255,255,0.35); border-top-color:rgba(255,255,255,0.95); margin-left:8px; vertical-align:middle; opacity:0; transform: scale(.8); transition: all .18s ease; }
+.btn-spinner.visible{ opacity:1; transform: scale(1); animation: pepox-spin .8s linear infinite; }
+@keyframes pepox-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* button text fade while spinner visible */
+.btn-text{ transition: opacity .18s linear; }
+
+/* responsive: stack on small screens */
+@media (max-width: 900px){
+  .login-stage{ flex-direction:column-reverse; gap:18px; padding:0 8px; }
+  .brand-column{ width:100%; order:2 }
+  .login-card-animated{ width:100%; order:1 }
+}
+
+/* small accessibility focus */
+input:focus, button:focus{ outline: 3px solid rgba(230,168,74,0.12); outline-offset:3px; }
+
+/* If you want a slight parallax on the page background when hovering near brand */
+.login-fullscreen:hover .brand-column{ transform: translateY(-2px); transition: transform .6s ease; }
+
+}

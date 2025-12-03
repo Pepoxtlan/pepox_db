@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Cliente{% endblock %}
+{% block heading %}Crear Nuevo Cliente{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" name="nombre" id="nombre" required>
+            </div>
+            <div class="mb-3">
+                <label for="telefono" class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" name="telefono" id="telefono">
+            </div>
+            <div class="mb-3">
+                <label for="correo" class="form-label">Correo Electrónico</label>
+                <input type="email" class="form-control" name="correo" id="correo">
+            </div>
+            <div class="mb-3">
+                <label for="direccion" class="form-label">Dirección</label>
+                <textarea class="form-control" name="direccion" id="direccion" rows="3"></textarea>
+            </div>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">Guardar Cliente</button>
+            <a href="/clientes" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %}

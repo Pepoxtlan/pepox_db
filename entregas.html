@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Entregas{% endblock %}
+{% block heading %}Gestión de Entregas a Domicilio{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>ID Pedido</th>
+                        <th>Dirección</th>
+                        <th>Repartidor</th>
+                        <th>Estado</th>
+                        <th>Hora Salida</th>
+                        <th>Hora Entrega</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in entregas %}
+                    <tr>
+                        <td>{{ e.id_entrega }}</td>
+                        <td>{{ e.id_pedido }}</td>
+                        <td>{{ e.direccion }}</td>
+                        <td>{{ e.repartidor_nombre or 'N/A' }}</td>
+                        <td>
+                            {% if e.estado == 'entregado' %}
+                                <span class="badge bg-success">{{ e.estado }}</span>
+                            {% elif e.estado == 'en_camino' %}
+                                <span class="badge bg-info">{{ e.estado }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ e.estado }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ e.t_salida.strftime('%H:%M') if e.t_salida else 'N/A' }}</td>
+                        <td>{{ e.t_entrega.strftime('%H:%M') if e.t_entrega else 'N/A' }}</td>
+                        <td>
+                            <button class="btn btn-info btn-sm" onclick="changeStatus('entregas', {{ e.id_entrega }}, 'Nuevo estado (pendiente, en_camino, entregado):')">
+                                Cambiar Estado
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div> </div> </div> {% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva Reserva{% endblock %}
+{% block heading %}Crear Nueva Reserva{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="id_cliente" class="form-label">Cliente (Opcional)</label>
+                    <select name="id_cliente" id="id_cliente" class="form-select">
+                        {{ cli_opts|safe }}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="id_mesa" class="form-label">Asignar Mesa (Opcional)</label>
+                    <select name="id_mesa" id="id_mesa" class="form-select">
+                        {{ mesa_opts|safe }}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="fecha_hora" class="form-label">Fecha y Hora</label>
+                    <input type="datetime-local" class="form-control" name="fecha_hora" id="fecha_hora" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="num_personas" class="form-label">Número de Personas</label>
+                    <input type="number" class="form-control" name="num_personas" id="num_personas" value="2" min="1" required>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="estado" class="form-label">Estado Inicial</label>
+                <select name="estado" id="estado" class="form-select" style="max-width: 300px;">
+                    <option value="confirmada">Confirmada</option>
+                    <option value="cancelada">Cancelada</option>
+                </select>
+            </div>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">Guardar Reserva</button>
+            <a href="/reservas" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %}

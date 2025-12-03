@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva Orden de Compra{% endblock %}
+{% block heading %}Crear Orden de Compra{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="mb-3">
+                <label for="id_proveedor" class="form-label">Proveedor</label>
+                <select name="id_proveedor" id="id_proveedor" class="form-select">
+                    {{ prov_opts|safe }}
+                </select>
+            </div>
+            
+            <hr>
+            
+            <h5>Añade Insumos</h5>
+            
+            <div id="items-compras">
+                <div class="row align-items-end mb-2 item-row-compra">
+                    <div class="col-md-5">
+                        <label class="form-label">Insumo</label>
+                        <select name="id_insumo" class="form-select clonable-insumos">
+                            {{ ins_opts|safe }}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Cantidad</label>
+                        <input name="cantidad" type="number" step="0.01" value="1" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Costo (Unitario)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input name="costo" type="number" step="0.01" value="0.00" class="form-control">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" class="btn btn-outline-primary btn-sm mt-2" onclick="addItemCompra()">
+                <i class="bi bi-plus"></i> Agregar otra fila
+            </button>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">Crear Orden de Compra</button>
+            <a href="/compras" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %} {% block page_scripts %}
+<script>
+    function addItemCompra(){
+      // Tomar el HTML de las opciones del primer select
+      const opcionesHTML = document.querySelector('.clonable-insumos').innerHTML;
+      
+      const template = `
+        <div class="row align-items-end mb-2 item-row-compra">
+            <div class="col-md-5">
+                <label class="form-label">Insumo</label>
+                <select name="id_insumo" class="form-select">${opcionesHTML}</select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Cantidad</label>
+                <input name="cantidad" type="number" step="0.01" value="1" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Costo (Unitario)</label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input name="costo" type="number" step="0.01" value="0.00" class="form-control">
+                </div>
+            </div>
+        </div>`;
+        
+      document.getElementById('items-compras').insertAdjacentHTML('beforeend', template);
+    }
+</script>
+{% endblock %}

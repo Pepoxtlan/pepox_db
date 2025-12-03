@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva Mesa{% endblock %}
+{% block heading %}Crear Nueva Mesa{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="id_area" class="form-label">Área</label>
+                    <input type="text" class="form-control" name="id_area" id="id_area" placeholder="Ej: Salón, Terraza, Barra" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="capacidad" class="form-label">Capacidad (personas)</label>
+                    <input type="number" class="form-control" name="capacidad" id="capacidad" value="4" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="estado" class="form-label">Estado Inicial</label>
+                    <select name="estado" id="estado" class="form-select">
+                        <option value="disponible">Disponible</option>
+                        <option value="ocupada">Ocupada</option>
+                        <option value="sucia">Sucia</option>
+                    </select>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">Guardar Mesa</button>
+            <a href="/mesas" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %}

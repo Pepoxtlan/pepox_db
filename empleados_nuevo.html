@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Empleado{% endblock %}
+{% block heading %}Crear Nuevo Empleado{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre Completo</label>
+                <input type="text" class="form-control" name="nombre" id="nombre" required>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="rol" class="form-label">Rol</label>
+                    <select name="rol" id="rol" class="form-select">
+                        <option value="mesero">Mesero</option>
+                        <option value="cocinero">Cocinero</option>
+                        <option value="repartidor">Repartidor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+            </div>
+
+            <hr>
+            <h5>Datos de Acceso</h5>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="usuario" class="form-label">Nombre de Usuario</label>
+                    <input type="text" class="form-control" name="usuario" id="usuario" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="contrasena" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" name="contrasena" id="contrasena" required>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">Guardar Empleado</button>
+            <a href="/empleados" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %}

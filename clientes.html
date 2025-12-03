@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes{% endblock %}
+{% block heading %}Gestión de Clientes{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <a href="/clientes/nuevo" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-2"></i>Nuevo Cliente
+                </a>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="searchBox" placeholder="Buscar por nombre, teléfono o correo...">
+                </div>
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Dirección</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="clientesTableBody">
+                    {% for c in clientes %}
+                    <tr>
+                        <td>{{ c[0] }}</td>
+                        <td>{{ c[1] }}</td> <td>{{ c[2] or 'N/A' }}</td> <td>{{ c[3] or 'N/A' }}</td> <td>{{ c[4] or 'N/A' }}</td>
+                        <td>
+                            {% if c[5] %}
+                                <span class="badge bg-success">Sí</span>
+                            {% else %}
+                                <span class="badge bg-danger">No</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="btn btn-info btn-sm" onclick="toggleActive('clientes', {{ c[0] }})">
+                                <i class="bi bi-toggles me-1"></i> Cambiar Estado
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted p-4">
+                            <i class="bi bi-person-x" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">No hay clientes registrados</h5>
+                            <p>¡Añade uno nuevo para empezar!</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+            </table>
+        </div> </div> </div> {% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchBox = document.getElementById('searchBox');
+        const tableBody = document.getElementById('clientesTableBody');
+        const rows = tableBody.getElementsByTagName('tr');
+
+        searchBox.addEventListener('keyup', function() {
+            const filter = searchBox.value.toLowerCase();
+            
+            for (let i = 0; i < rows.length; i++) {
+                // Asegúrate de que la fila sea una fila de datos (no la de "estado vacío")
+                if (rows[i].getElementsByTagName('td').length < 2) continue; 
+                
+                const nombre = rows[i].getElementsByTagName('td')[1]; // Columna de Nombre
+                const telefono = rows[i].getElementsByTagName('td')[2]; // Columna de Teléfono
+                const correo = rows[i].getElementsByTagName('td')[3]; // Columna de Correo
+                
+                if (nombre || telefono || correo) {
+                    const nombreText = nombre.textContent || nombre.innerText;
+                    const telefonoText = telefono.textContent || telefono.innerText;
+                    const correoText = correo.textContent || correo.innerText;
+
+                    if (nombreText.toLowerCase().indexOf(filter) > -1 ||
+                        telefonoText.toLowerCase().indexOf(filter) > -1 ||
+                        correoText.toLowerCase().indexOf(filter) > -1) {
+                        rows[i].style.display = "";
+                    } else {
+                        rows[i].style.display = "none";
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

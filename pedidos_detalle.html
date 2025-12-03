@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle Pedido #{{ pedido.id_pedido }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h4 class="mb-0">Detalle del Pedido #{{ pedido.id_pedido }}</h4>
+    </div>
+    <div class="card-body">
+        
+        <div class="row mb-3">
+            <div class="col-md-4"><strong>Cliente:</strong> {{ pedido.nombre or 'N/A' }}</div>
+            <div class="col-md-4"><strong>Tipo:</strong> {{ pedido.tipo }}</div>
+            <div class="col-md-4"><strong>Estado:</strong> {{ pedido.estado }}</div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-4"><strong>Mesero:</strong> {{ pedido.empleado_nombre or 'N/A' }}</div>
+            <div class="col-md-4"><strong>Mesa:</strong> {{ pedido.id_mesa or 'N/A' }}</div>
+            <div class="col-md-4"><strong>Fecha:</strong> {{ pedido.fecha_hora.strftime('%Y-%m-%d %H:%M') }}</div>
+        </div>
+        
+        <hr>
+        
+        <h5 class="mt-4">Platillos del Pedido</h5>
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Platillo</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unit.</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in detalle %}
+                <tr>
+                    <td>{{ item.nombre }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>${{ "%.2f"|format(item.precio_unit) }}</td>
+                    <td>${{ "%.2f"|format(item.subtotal) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot class="table-light">
+                <tr>
+                    <td colspan="3" class="text-end"><strong>Total del Pedido:</strong></td>
+                    <td><strong>${{ "%.2f"|format(pedido.total) }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <a href="/pedidos" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left me-2"></i>Volver a Pedidos</a>
+        
+    </div>
+</div>
+{% endblock %}

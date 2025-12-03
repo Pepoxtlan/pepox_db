@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Inventario{% endblock %}
+{% block heading %}Gestión de Inventario{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <a href="/inventario/nuevo" class="btn btn-primary mb-3">
+            <i class="bi bi-plus-circle me-2"></i>Nuevo Insumo
+        </a>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Unidad</th>
+                        <th>Cantidad</th>
+                        <th>Costo Unit.</th>
+                        <th>Stock Mínimo</th>
+                        <th>Proveedor</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr class="{% if (item.cantidad or 0) <= (item.minimo or 0) %}table-danger{% endif %}">
+                        <td>{{ item.id_insumo }}</td>
+                        <td><strong>{{ item.nombre }}</strong></td>
+                        <td><span class="badge bg-secondary">{{ item.unidad }}</span></td>
+                        <td>{{ "%.3f"|format(item.cantidad or 0) }}</td>
+                        <td>${{ "%.2f"|format(item.costo or 0) }}</td>
+                        <td>{{ "%.3f"|format(item.minimo or 0) }}</td>
+                        <td>{{ item.proveedor_nombre or 'N/A' }}</td>
+                        <td>
+                            <button class="btn btn-warning btn-sm" onclick="adjustQty({{ item.id_insumo }})">
+                                Ajustar Cantidad
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div> </div> </div> {% endblock %}

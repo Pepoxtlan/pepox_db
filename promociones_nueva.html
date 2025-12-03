@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva Promoción{% endblock %}
+{% block heading %}Crear Nueva Promoción{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre de la Promoción</label>
+                <input type="text" class="form-control" name="nombre" id="nombre" placeholder="Ej: 2x1 en Cervezas" required>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="tipo" class="form-label">Tipo de Regla</label>
+                    <input type="text" class="form-control" name="tipo" id="tipo" placeholder="Ej: 2x1, 10% descuento">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="vigencia" class="form-label">Vigencia (Hasta)</label>
+                    <input type="date" class="form-control" name="vigencia" id="vigencia">
+                </div>
+            </div>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">Guardar Promoción</button>
+            <a href="/promociones" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Proveedor{% endblock %}
+{% block heading %}Crear Nuevo Proveedor{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="nombre" class="form-label">Nombre del Proveedor</label>
+                    <input type="text" class="form-control" name="nombre" id="nombre" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="url_logo" class="form-label">URL del Logo</label>
+                    <input type="text" class="form-control" name="url_logo" id="url_logo" placeholder="https://ejemplo.com/logo.png">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="contacto" class="form-label">Información de Contacto</label>
+                <textarea class="form-control" name="contacto" id="contacto" rows="3" placeholder="Ej: Juan Pérez, 55-1234-5678, juan@proveedor.com"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="condiciones" class="form-label">Condiciones de Pago</label>
+                <input type="text" class="form-control" name="condiciones" id="condiciones" placeholder="Ej: 30 días, Pago contra entrega">
+            </div>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">Guardar Proveedor</button>
+            <a href="/proveedores" class="btn btn-secondary">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %}

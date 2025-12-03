@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-bs-theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-bs-theme', 'light');
+        }
+    })();
+</script>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <title>{% block title %}Inicio{% endblock %} - Sistema Restaurante</title>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+    {% if 'login-page' not in body_class %}
+    
+    <div class="sidebar">
+        
+        <a class="sidebar-brand" href="/">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Restaurante">
+            <div>Gestor Restaurante</div>
+        </a>
+        
+        <ul class="nav flex-column">
+            
+            <li class="nav-item">
+                <a class="nav-link" href="/"><i class="bi bi-house-door-fill me-2"></i> Inicio</a>
+            </li>
+
+            {% if session.get('role') == 'admin' or session.get('role') == 'mesero' %}
+                <li class="nav-item">
+                    <a class="nav-link" href="/pedidos/nuevo"><i class="bi bi-plus-circle-fill me-2"></i> Nuevo Pedido</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/pedidos"><i class="bi bi-receipt me-2"></i> Pedidos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/clientes"><i class="bi bi-person-fill me-2"></i> Clientes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/mesas"><i class="bi bi-grid-fill me-2"></i> Mesas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/reservas"><i class="bi bi-calendar-check-fill me-2"></i> Reservas</a>
+                </li>
+            {% endif %}
+
+            {% if session.get('role') == 'admin' or session.get('role') == 'cocinero' %}
+                <li class="nav-item">
+                    <a class="nav-link" href="/cocina"><i class="bi bi-fire me-2"></i> Cocina</a>
+                </li>
+            {% endif %}
+            
+            {% if session.get('role') == 'admin' or session.get('role') == 'repartidor' %}
+                 <li class="nav-item">
+                    <a class="nav-link" href="/entregas"><i class="bi bi-bicycle me-2"></i> Entregas</a>
+                </li>
+            {% endif %}
+
+            
+            {% if session.get('role') == 'admin' %}
+                <li class="nav-item-divider"></li>
+                <li class="nav-item-header">Administración</li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="/platillos"><i class="bi bi-journal-album me-2"></i> Platillos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/combos"><i class="bi bi-collection-fill me-2"></i> Combos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/modificadores"><i class="bi bi-sliders me-2"></i> Modificadores</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/inventario"><i class="bi bi-box-seam-fill me-2"></i> Inventario</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/facturas"><i class="bi bi-cash-stack me-2"></i> Facturas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/compras"><i class="bi bi-truck me-2"></i> Compras</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/proveedores"><i class="bi bi-building-fill me-2"></i> Proveedores</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/empleados"><i class="bi bi-people-fill me-2"></i> Empleados</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/promociones"><i class="bi bi-tag-fill me-2"></i> Promociones</a>
+                </li>
+            {% endif %}
+            
+            <li class="nav-item-divider"></li>
+            
+            <li class="nav-item">
+                <div class="form-check form-switch text-muted px-4 py-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="themeToggle">
+                    <label class="form-check-label" for="themeToggle">Modo Oscuro</label>
+                </div>
+            </li>
+            
+            {% if session.get('user') %}
+            <li class="nav-item">
+                <span class="nav-link text-muted">Usuario: {{ session.get('user') }} (Rol: {{ session.get('role') }})</span>
+            </li>
+            <li class="nav-item">
+                <a href="/logout" class="nav-link"><i class="bi bi-box-arrow-right me-2"></i> Salir</a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="content">
+
+    {% else %}
+    <div>
+    {% endif %}
+
+        <div class="container-fluid pt-4">
+            
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ messages[0] }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+            
+        </div>
+    </div> <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmModalTitle">Confirmación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="confirmModalBody">
+                    ¿Estás seguro de que deseas realizar esta acción?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="modalConfirmButton">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="promptModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="promptModalTitle">Ingresar Valor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="promptModalBody">Por favor, ingresa un valor:</p>
+                    
+                    <input type="text" class="form-control" id="promptModalInput">
+                    
+                    <select class="form-select" id="promptModalSelect"></select>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="modalPromptButton">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+    // Variables globales para los modals
+    let confirmModal = null;
+    let promptModal = null;
+
+    // Inicializa los modals de Bootstrap cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function () {
+        if (document.getElementById('confirmModal')) {
+            confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+        }
+        if (document.getElementById('promptModal')) {
+            promptModal = new bootstrap.Modal(document.getElementById('promptModal'));
+        }
+        
+        // --- ¡¡LÓGICA MOVIDA AQUÍ!! ---
+        // --- LÓGICA PARA EL MENÚ ACTIVO ---
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.sidebar .nav-link');
+        
+        navLinks.forEach(link => {
+            const linkPath = link.getAttribute('href');
+            if (currentPath === linkPath || (linkPath !== '/' && currentPath.startsWith(linkPath))) {
+                link.classList.add('active');
+            }
+        });
+
+        // --- ¡¡LÓGICA MOVIDA AQUÍ!! ---
+        // --- LÓGICA PARA MODO OSCURO ---
+        const themeToggle = document.getElementById('themeToggle');
+        
+        // 1. Poner el switch en la posición correcta al cargar
+        // (Solo si el toggle existe, es decir, no estamos en la pág de login)
+        if (themeToggle) {
+            if (localStorage.getItem('theme') === 'dark') {
+                themeToggle.checked = true;
+            }
+
+            // 2. Escuchar clics en el switch
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    // Si está marcado, poner modo oscuro
+                    document.documentElement.setAttribute('data-bs-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    // Si no, poner modo claro
+                    document.documentElement.setAttribute('data-bs-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+    });
+
+    /**
+     * ¡¡NUEVA FUNCIÓN TOAST!!
+     * Muestra una notificación emergente en la esquina.
+     * @param {string} message - El mensaje a mostrar.
+     * @param {string} icon - 'success', 'error', 'warning', 'info'
+     */
+    function showToast(message, icon = 'success') {
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer)
+                toast.addEventListener('mouseleave', Swal.resumeTimer)
+            }
+        });
+
+        Toast.fire({
+            icon: icon,
+            title: message
+        });
+    }
+
+
+    /**
+     * Muestra un modal de confirmación.
+     */
+    function showConfirmModal(title, body, confirmCallback) {
+        const modalTitle = document.getElementById('confirmModalTitle');
+        const modalBody = document.getElementById('confirmModalBody');
+        const confirmButton = document.getElementById('modalConfirmButton');
+        
+        modalTitle.textContent = title;
+        modalBody.textContent = body;
+
+        // Limpiador de Eventos
+        const newConfirmButton = confirmButton.cloneNode(true);
+        confirmButton.parentNode.replaceChild(newConfirmButton, confirmButton);
+        
+        // Añade el nuevo evento
+        newConfirmButton.addEventListener('click', () => {
+            confirmCallback();
+            confirmModal.hide();
+        });
+
+        if (confirmModal) {
+            confirmModal.show();
+        }
+    }
+
+    /**
+     * Muestra un modal con un campo de texto O un <select>.
+     */
+    function showPromptModal(title, body, confirmCallback, inputType = 'text', optionsList = null) {
+        const modalTitle = document.getElementById('promptModalTitle');
+        const modalBody = document.getElementById('promptModalBody');
+        const confirmButton = document.getElementById('modalPromptButton');
+        const inputField = document.getElementById('promptModalInput');
+        const selectField = document.getElementById('promptModalSelect'); // <-- ¡NUEVO!
+        
+        modalTitle.textContent = title;
+        modalBody.textContent = body;
+
+        // Lógica para mostrar/ocultar input vs select
+        if (optionsList && optionsList.length > 0) {
+            // Es un menú desplegable
+            inputField.style.display = 'none';
+            selectField.style.display = 'block';
+            
+            // Limpiar opciones viejas
+            selectField.innerHTML = '';
+            
+            // Añadir las nuevas opciones
+            optionsList.forEach(opt => {
+                const optionEl = document.createElement('option');
+                optionEl.value = opt;
+                optionEl.textContent = opt.charAt(0).toUpperCase() + opt.slice(1); // Pone "Disponible" en mayúscula
+                selectField.appendChild(optionEl);
+            });
+
+        } else {
+            // Es un campo de texto
+            inputField.style.display = 'block';
+            selectField.style.display = 'none';
+            inputField.value = ''; // Limpia el campo
+            inputField.type = inputType; // Asigna el tipo de input
+        }
+
+        // Limpiador de Eventos
+        const newConfirmButton = confirmButton.cloneNode(true);
+        confirmButton.parentNode.replaceChild(newConfirmButton, confirmButton);
+        
+        // Añade el nuevo evento
+        newConfirmButton.addEventListener('click', () => {
+            let value;
+            if (optionsList && optionsList.length > 0) {
+                value = selectField.value; // Obtener valor del select
+            } else {
+                value = inputField.value; // Obtener valor del input
+            }
+
+            if (value === null || value.trim() === "") {
+                return; // No hacer nada si está vacío
+            }
+            confirmCallback(value); // Pasa el valor a la función
+            promptModal.hide();
+        });
+
+        if (promptModal) {
+            promptModal.show();
+            // Pone el cursor en el campo
+            if (optionsList && optionsList.length > 0) {
+                selectField.focus();
+            } else {
+                inputField.focus();
+            }
+        }
+    }
+
+
+    // Util: fetch wrapper para POST JSON y manejar errores
+    async function postJSON(url, data) {
+        const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        return resp.json();
+    }
+
+    // --- ¡FUNCIÓN ACTUALIZADA CON TOAST! ---
+    function toggleActive(entity, id) {
+        showConfirmModal(
+            'Confirmar Acción',
+            '¿Estás seguro de que quieres cambiar el estado de este item?',
+            async () => { // Esta es la función 'callback'
+                const res = await postJSON(`/${entity}/toggle_active`, { id });
+                showToast(res.message); // <-- ¡CAMBIO!
+                setTimeout(() => window.location.reload(), 1500); // Recarga después del toast
+            }
+        );
+    }
+
+    // --- ¡FUNCIÓN ACTUALIZADA CON TOAST! ---
+    function markTicketReady(id) {
+        showConfirmModal(
+            'Confirmar Ticket',
+            '¿Marcar este ticket como listo?',
+            async () => { // Callback
+                const res = await postJSON(`/cocina/ticket_ready`, { id });
+                showToast(res.message); // <-- ¡CAMBIO!
+                setTimeout(() => window.location.reload(), 1500);
+            }
+        );
+    }
+
+    // --- ¡FUNCIÓN ACTUALIZADA CON TOAST! ---
+    function changeStatus(entity, id, msg) {
+        let options = null;
+        if (entity === 'mesas') {
+            options = ['disponible', 'ocupada', 'sucia'];
+        } else if (entity === 'entregas') {
+            options = ['pendiente', 'en_camino', 'entregado'];
+        } else if (entity === 'reservas') {
+            options = ['confirmada', 'cancelada', 'completada'];
+        }
+
+        showPromptModal(
+            'Cambiar Estado',
+            msg || 'Selecciona el nuevo estado:', // Texto cambiado
+            async (val) => { // Callback
+                const res = await postJSON(`/${entity}/change_status`, { id, status: val });
+                showToast(res.message); // <-- ¡CAMBIO!
+                setTimeout(() => window.location.reload(), 1500);
+            },
+            'text',
+            options 
+        );
+    }
+
+    // --- ¡FUNCIÓN ACTUALIZADA CON TOAST! ---
+    function adjustPrice(entity, id) {
+        showPromptModal(
+            'Ajustar Precio',
+            'Ingresa nuevo precio (ej: 25.50) o un ajuste (ej: -10 o +5):',
+            async (val) => { // Callback
+                const res = await postJSON(`/${entity}/adjust_price`, { id, value: val });
+                showToast(res.message); // <-- ¡CAMBIO!
+                setTimeout(() => window.location.reload(), 1500);
+            },
+            'text' 
+        );
+    }
+
+    // --- ¡FUNCIÓN ACTUALIZADA CON TOAST! ---
+    function adjustQty(id) {
+        showPromptModal(
+            'Ajustar Cantidad',
+            'Ingresa ajuste de cantidad (ej: -1.5 o 5):',
+            async (val) => { // Callback
+                const res = await postJSON(`/inventario/adjust_quantity`, { id, value: val });
+                showToast(res.message); // <-- ¡CAMBIO!
+                setTimeout(() => window.location.reload(), 1500);
+            },
+            'number'
+        );
+    }
+    
+    </script>
+
+    {% block page_scripts %}{% endblock %}
+
+</body>
+</html>

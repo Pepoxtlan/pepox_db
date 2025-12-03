@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Pedido{% endblock %}
+{% block heading %}Crear Nuevo Pedido{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        <form method="post">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="tipo" class="form-label">Tipo de Pedido</label>
+                    <select name="tipo" id="tipo-pedido" class="form-select">
+                        <option value="mesa">En Mesa</option>
+                        <option value="mostrador">Para Llevar (Mostrador)</option>
+                        <option value="delivery">Entrega (Delivery)</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="id_cliente" class="form-label">Cliente</label>
+                    <select name="id_cliente" id="id_cliente" class="form-select">
+                        {{ cli_opts|safe }}
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="id_mesa" class="form-label">Mesa</label>
+                    <select name="id_mesa" id="id_mesa" class="form-select">
+                        {{ mesa_opts|safe }}
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3" id="campo-direccion" style="display: none;">
+                <label for="direccion_entrega" class="form-label">Dirección de Entrega</label>
+                <textarea name="direccion_entrega" id="direccion_entrega" class="form-control" rows="2" placeholder="Calle, Número, Colonia, Referencias..."></textarea>
+            </div>
+            <hr>
+            
+            <h5>Añade Platillos</h5>
+            <div id="items-platillos">
+                <div class="row align-items-end mb-2 item-row">
+                    <div class="col-md-8">
+                        <label class="form-label">Platillo</label>
+                        <select name="id_platillo" class="form-select clonable-platillos">
+                            {{ plat_opts|safe }}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Cantidad</label>
+                        <input name="cantidad_platillo" type="number" value="1" min="1" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary btn-sm mt-2" onclick="addItemPlatillo()">
+                Agregar otro platillo
+            </button>
+            <hr>
+
+            <h5>Añade Combos</h5>
+            <div id="items-combos">
+                <div class="row align-items-end mb-2 item-row">
+                    <div class="col-md-8">
+                        <label class="form-label">Combo</label>
+                        <select name="id_combo" class="form-select clonable-combos">
+                            {{ combo_opts|safe }}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Cantidad</label>
+                        <input name="cantidad_combo" type="number" value="1" min="1" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-info btn-sm mt-2" onclick="addItemCombo()">
+                Agregar otro combo
+            </button>
+            <hr>
+            
+            <h5>Añade Modificadores (Opcional)</h5>
+            <div id="items-modificadores">
+                <div class="row align-items-end mb-2 item-row">
+                    <div class="col-md-8">
+                        <label class="form-label">Modificador</label>
+                        <select name="id_mod" class="form-select clonable-modificadores">
+                            {{ mod_opts|safe }} </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Cantidad</label>
+                        <input name="cantidad_mod" type="number" value="1" min="1" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="addItemMod()">
+                Agregar otro modificador
+            </button>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success btn-lg">Crear Pedido y Enviar a Cocina</button>
+            <a href="/pedidos" class="btn btn-secondary btn-lg">Cancelar</a>
+        </form>
+        
+    </div> </div> {% endblock %} {% block page_scripts %}
+<script>
+    // Función para el botón "Agregar otro platillo"
+    function addItemPlatillo() {
+      const opcionesHTML = document.querySelector('.clonable-platillos').innerHTML;
+      const template = `
+        <div class="row align-items-end mb-2 item-row">
+            <div class="col-md-8">
+                <label class="form-label">Platillo</label>
+                <select name="id_platillo" class="form-select">${opcionesHTML}</select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Cantidad</label>
+                <input name="cantidad_platillo" type="number" value="1" min="1" class="form-control">
+            </div>
+        </div>`;
+      document.getElementById('items-platillos').insertAdjacentHTML('beforeend', template);
+    }
+
+    // Función para "Agregar otro combo"
+    function addItemCombo() {
+      const opcionesHTML = document.querySelector('.clonable-combos').innerHTML;
+      const template = `
+        <div class="row align-items-end mb-2 item-row">
+            <div class="col-md-8">
+                <label class="form-label">Combo</label>
+                <select name="id_combo" class="form-select">${opcionesHTML}</select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Cantidad</label>
+                <input name="cantidad_combo" type="number" value="1" min="1" class="form-control">
+            </div>
+        </div>`;
+      document.getElementById('items-combos').insertAdjacentHTML('beforeend', template);
+    }
+
+    // ¡¡NUEVA FUNCIÓN PARA MODIFICADORES!!
+    function addItemMod() {
+      const opcionesHTML = document.querySelector('.clonable-modificadores').innerHTML;
+      const template = `
+        <div class="row align-items-end mb-2 item-row">
+            <div class="col-md-8">
+                <label class="form-label">Modificador</label>
+                <select name="id_mod" class="form-select">${opcionesHTML}</select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Cantidad</label>
+                <input name="cantidad_mod" type="number" value="1" min="1" class="form-control">
+            </div>
+        </div>`;
+      document.getElementById('items-modificadores').insertAdjacentHTML('beforeend', template);
+    }
+
+    // SCRIPT para mostrar/ocultar la dirección
+    document.getElementById('tipo-pedido').addEventListener('change', function() {
+        var direccionCampo = document.getElementById('campo-direccion');
+        var mesaSelect = document.getElementById('id_mesa');
+
+        if (this.value === 'delivery') {
+            direccionCampo.style.display = 'block'; // Muestra la dirección
+            mesaSelect.disabled = true; // Desactiva la selección de mesa
+        } else {
+            direccionCampo.style.display = 'none'; // Oculta la dirección
+            mesaSelect.disabled = false; // Activa la selección de mesa
+        }
+    });
+</script>
+{% endblock %}

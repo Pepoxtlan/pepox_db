@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Cocina{% endblock %}
+{% block heading %}Tickets de Cocina Pendientes{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    
+    {% if not tickets %}
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">¡Todo listo!</h5>
+                <p class="card-text">No hay tickets pendientes en la cocina.</p>
+                <i class="bi bi-check2-circle" style="font-size: 3rem; color: var(--bs-success);"></i>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% for tk in tickets %}
+    <div class="col-md-4 col-lg-3 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-warning text-dark">
+                <strong>Ticket #{{ tk.id_ticket }}</strong> (Prioridad: {{ tk.prioridad }})
+            </div>
+            <div class="card-body d-flex flex-column">
+                <h4 class="card-title">{{ tk.nombre }}</h4>
+                <p class="card-text">
+                    <strong>Estación:</strong> {{ tk.estacion_nombre or 'N/A' }}<br>
+                    <strong>Inició:</strong> {{ tk.t_inicio.strftime('%H:%M:%S') if tk.t_inicio else 'N/A' }}
+                </p>
+                
+                <div class="mt-auto">
+                    <button class="btn btn-success w-100" onclick="markTicketReady({{ tk.id_ticket }})">
+                        Marcar Listo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+</div> {% endblock %}
